@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console | AutoTrack Pro</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #060913; color: #f8fafc; min-height: 100vh; }
+    nav { background: #0a0f1c; border-bottom: 1px solid #1e293b; padding: 15px 28px; }
+    .nav-wrap { max-width: 1150px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 19px; font-weight: 800; color: #818cf8; }
+    .nav-btns a, .nav-btns button { margin-left: 10px; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; }
+    .btn-csv { background: #059669; color: #fff; }
+    .btn-out { background: #1e293b; color: #cbd5e1; }
+    .login-box { max-width: 380px; margin: 80px auto; background: #111827; padding: 28px; border-radius: 16px; border: 1px solid #1e293b; }
+    input { width: 100%; padding: 11px; margin-bottom: 12px; background: #090d16; color: #fff; border: 1px solid #334155; border-radius: 8px; }
+    .btn-login { width: 100%; background: #4f46e5; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    main { max-width: 1150px; margin: 28px auto; padding: 0 20px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .kpi { background: #111827; padding: 18px; border-radius: 14px; border: 1px solid #1e293b; }
+    .kpi-title { font-size: 11px; color: #94a3b8; font-weight: 700; }
+    .kpi-num { font-size: 28px; font-weight: 800; margin-top: 4px; }
+    .panel { background: #111827; padding: 20px; border-radius: 16px; border: 1px solid #1e293b; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .f-btn { background: #1e293b; color: #94a3b8; border: none; padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; margin-right: 4px; }
+    .f-btn.active { background: #4f46e5; color: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { text-align: left; padding: 11px; font-size: 11px; color: #94a3b8; border-bottom: 1px solid #1e293b; }
+    td { padding: 12px 11px; border-bottom: 1px solid #1e293b; }
+    .badge { padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .b-ok { background: #064e3b; color: #34d399; }
+    .b-wait { background: #78350f; color: #fbbf24; }
+    .btn-sm { padding: 5px 10px; border-radius: 6px; border: none; font-size: 11px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-wrap">
+      <div class="brand">AutoTrack Pro • Admin</div>
+      <div class="nav-btns">
+        <a href="/" style="color:#94a3b8;">← User Page</a>
+        {% if logged_in %}
+        <a href="/export" class="btn-csv">Export CSV</a>
+        <button onclick="logout()" class="btn-out">Logout</button>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  {% if not logged_in %}
+  <div class="login-box">
+    <h2 style="margin-bottom:6px;">Admin Login</h2>
+    <p style="font-size:12px;color:#94a3b8;margin-bottom:16px;">Login: <b>admin</b> / <b>admin123</b></p>
+    <p id="loginErr" style="color:#f87171;font-size:13px;margin-bottom:10px;"></p>
+    <input type="text" id="user" placeholder="Username" />
+    <input type="password" id="pass" placeholder="Password" />
+    <button onclick="login()" class="btn-login">Sign In</button>
+  </div>
+  {% else %}
+  <main>
+    <div class="stats">
+      <div class="kpi"><div class="kpi-title">TOTAL</div><div id="sTotal" class="kpi-num">0</div></div>
+      <div class="kpi"><div class="kpi-title">CHECKED-IN</div><div id="sCheck" class="kpi-num" style="color:#34d399;">0</div></div>
+      <div class="kpi"><div class="kpi-title">PENDING</div><div id="sPend" class="kpi-num" style="color:#fbbf24;">0</div></div>
+      <div class="kpi"><div class="kpi-title">FOUNDERS</div><div id="sFound" class="kpi-num" style="color:#818cf8;">0</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <div>
+          <button class="f-btn active" onclick="setCat('ALL', this)">All</button>
+          <button class="f-btn" onclick="setCat('Startup Founder', this)">Founders</button>
+          <button class="f-btn" onclick="setCat('Student / Attendee', this)">Students</button>
+          <button class="f-btn" onclick="setCat('Mentor / Speaker', this)">Mentors</button>
+        </div>
+        <input type="text" id="search" onkeyup="applyFilters()" placeholder="Search..." style="width:220px;margin:0;" />
+      </div>
+      <table>
+        <thead>
+          <tr><th>Reg ID</th><th>Participant</th><th>Role & Org</th><th>Status</th><th style="text-align:right">Actions</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </main>
+  {% endif %}
+
+  <script>
+    let records = [];
+    let activeCat = 'ALL';
+
+    async function login() {
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: document.getElementById('user').value, password: document.getElementById('pass').value })
+      });
+      if (res.ok) location.reload();
+      else document.getElementById('loginErr').innerText = 'Invalid Login';
+    }
+
+    async function logout() {
+      await fetch('/api/logout', { method: 'POST' });
+      location.reload();
+    }
+
+    async function loadAdmin() {
+      if (!document.getElementById('tbody')) return;
+      const res = await fetch('/api/participants');
+      records = await res.json();
+      applyFilters();
+      const chk = records.filter(r => r.status === 'Checked-In').length;
+      document.getElementById('sTotal').innerText = records.length;
+      document.getElementById('sCheck').innerText = chk;
+      document.getElementById('sPend').innerText = records.length - chk;
+      document.getElementById('sFound').innerText = records.filter(r => r.category === 'Startup Founder').length;
+    }
+
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('search').value.toLowerCase();
+      render(records.filter(r => (activeCat === 'ALL' || r.category === activeCat) &&
+        (r.full_name.toLowerCase().includes(q) || r.reg_id.toLowerCase().includes(q) || r.phone.includes(q))));
+    }
+
+    function render(data) {
+      const tbody = document.getElementById('tbody');
+      tbody.innerHTML = '';
+      if (!data.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#94a3b8;padding:20px;">No records found.</td></tr>';
+        return;
+      }
+      data.forEach(r => {
+        const tr = tbody.insertRow();
+        const isChk = r.status === 'Checked-In';
+        tr.insertCell().innerHTML = '<b style="color:#818cf8;font-family:monospace;">' + r.reg_id + '</b>';
+        tr.insertCell().innerHTML = '<b>' + r.full_name + '</b><br><small style="color:#94a3b8;">' + r.email + ' | ' + r.phone + '</small>';
+        tr.insertCell().innerHTML = r.category + '<br><small style="color:#94a3b8;">' + r.organization + '</small>';
+        tr.insertCell().innerHTML = '<span class="badge ' + (isChk ? 'b-ok' : 'b-wait') + '">' + r.status + '</span>';
+
+        const act = tr.insertCell();
+        act.style.textAlign = 'right';
+        const b1 = document.createElement('button');
+        b1.className = 'btn-sm';
+        b1.style.cssText = 'background:#064e3b;color:#34d399;';
+        b1.textContent = isChk ? 'Undo' : 'Check-In';
+        b1.onclick = () => toggle(r.id, isChk ? 'Confirmed' : 'Checked-In');
+
+        const b2 = document.createElement('button');
+        b2.className = 'btn-sm';
+        b2.style.cssText = 'background:#7f1d1d;color:#fca5a5;margin-left:5px;';
+        b2.textContent = 'Delete';
+        b2.onclick = () => del(r.id);
+
+        act.append(b1, b2);
+      });
+    }
+
+    async function toggle(id, status) {
+      await fetch('/api/status/' + id, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) });
+      loadAdmin();
+    }
+
+    async function del(id) {
+      if (confirm('Delete record?')) { await fetch('/api/delete/' + id, { method: 'DELETE' }); loadAdmin(); }
+    }
+
+    loadAdmin();
+  </script>
+</body>
+</html>
