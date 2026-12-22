@@ -27,13 +27,13 @@ def init_db():
             created_at TEXT NOT NULL
         )
     """)
-    conn.commit()
+        conn.commit()
     conn.close()
+
+init_db()
 
 @app.route("/")
 def user_page():
-    return render_template("user.html")
-
 @app.route("/admin")
 def admin_page():
     return render_template("admin.html", logged_in=session.get("admin", False))
