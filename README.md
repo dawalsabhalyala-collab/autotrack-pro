@@ -1,43 +1,37 @@
-# AutoTrack Pro — Automated Data & Registration Tracker
+# Dawalsab Halyala
 
-**Live User Registration Page:** [https://autotrack-pro.onrender.com](https://autotrack-pro.onrender.com)  
-**Live Admin Console:** [https://onrender.com](https://onrender.com) *(Demo Login: `admin` / `admin123`)*
+### **AI Systems Builder • Data Science Engineer • Full-Stack Developer**
+
+[**LinkedIn**](https://linkedin.com) • [**GitHub**](https://github.com) • **Python 3.10+** • **Live Production Apps**
+
+*B.Sc. Computer Science graduate from Hubballi, Karnataka — building practical AI tools, automated data systems, and full-stack web applications.*
 
 ---
 
-## Overview
-**AutoTrack Pro** is a full-stack web application built to eliminate manual data-entry errors during college tech events, hackathons, and startup programs. It automatically prevents duplicate registrations, generates unique serial IDs (`REG-2026-XXX`), issues downloadable VIP Digital Entry Passes (PNG), and provides a real-time Admin Console with 1-click Excel/CSV export.
+## Live Production Apps
 
-## Key Features
-* **Zero Manual Errors:** Automatically blocks duplicate registrations using Email and Phone validation.
-* **Instant VIP Digital Event Pass:** Generates a unique Registration ID with an instant downloadable **PNG Entry Pass** using HTML5 Canvas.
-* **Admin Console & Live Analytics:** Secure admin login featuring live KPI cards (Total Registrations, Checked-In, Pending Arrival, Startup Founders), category filters, and real-time search.
-* **1-Click Spreadsheet Export:** Downloads clean, structured participant records directly in `.csv` (Excel-ready) format.
+* **AutoTrack Pro** — Automated Event & Startup Registration System (`Python`, `Flask`, `SQLite`)  
+  [Launch Live App](https://onrender.com) • [Admin Console](https://onrender.com) • [View Code](https://github.com)
+* **AEGIS Vault** — Zero-Trust Local Document Redaction (`Python`, `PyPDF`, `Regex`)  
+  [View Code](https://github.com)
+* **VERITAS Sentinel** — Grounded Fact & Hallucination Checker (`TF-IDF`, `Cosine Similarity`)  
+  [View Code](https://github.com)
+* **HELIX Studio** — Automated Data Cleaning & Imputation Engine (`Scikit-Learn`, `KNNImputer`, `IQR`)  
+  [View Code](https://github.com)
+* **AI Review Analyzer** — Live Sentiment & Customer Feedback Web App (`Python`, `Streamlit`)  
+  [View Code](https://github.com)
 
-## Tech Stack
-* **Backend:** Python, Flask, Gunicorn
-* **Database:** SQLite
-* **Frontend:** HTML5, Modern CSS3, Vanilla JavaScript, HTML5 Canvas
-* **Deployment:** GitHub & Render Cloud
+---
 
-## How to Run Locally
-1. Clone the repository:
-   ```bash
-   git clone https://github.com
-   cd autotrack-pro
-   ```
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Run the application:
-   ```bash
-   python app.py
-   ```
-4. Open `http://127.0.0.1:5000` in your browser.
+## Core Focus & Tech Stack
 
-## Developer
-**Dawalsab A Halyala**  
-B.Sc. in Computer Science — Hubballi, Karnataka  
-* **LinkedIn:** [https://linkedin.com](www.linkedin.com/in/dawalsab-halyala-cs)
-* **GitHub:** [https://github.com](https://github.com/dawalsabhalyala-collab)
+* **Languages & Databases:** Python, SQL, SQLite, HTML5, CSS3, JavaScript
+* **AI & Data Science:** Pandas, NumPy, Scikit-Learn, NLP, Local LLMs (Ollama)
+* **Web & Cloud:** Flask, Streamlit, Gunicorn, Git, GitHub, Render Cloud
+
+---
+
+## Connect
+
+* **LinkedIn:** [https://linkedin.com](https://linkedin.com)
+* **GitHub:** [https://github.com](https://github.com)
