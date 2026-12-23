@@ -1,5 +1,6 @@
 import csv
 import io
+import os
 import sqlite3
 from datetime import datetime
 from flask import Flask, render_template, request, jsonify, Response, session, redirect, url_for
@@ -27,15 +28,15 @@ def init_db():
             created_at TEXT NOT NULL
         )
     """)
-        conn.commit()
+    conn.commit()
     conn.close()
+
 init_db()
 
 @app.route("/")
 def user_page():
+    return render_template("user.html")
 
-@app.route("/")
-def user_page():
 @app.route("/admin")
 def admin_page():
     return render_template("admin.html", logged_in=session.get("admin", False))
@@ -150,10 +151,5 @@ def export_csv():
     )
 
 if __name__ == "__main__":
-    init_db()
-    app.run(debug=True, port=5000)
-import os
-if __name__ == "__main__":
-    init_db()
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
